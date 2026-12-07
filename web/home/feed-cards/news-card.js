@@ -69,16 +69,42 @@ export function mountNewsCard(container, options = {}) {
     }
     items.forEach((result) => {
       const item = document.createElement("li");
+      item.className = "news-item";
+
       const anchor = document.createElement("a");
+      anchor.className = "news-link";
       anchor.href = result.url;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
-      anchor.textContent = result.title;
-      if (lang === "kn" && /[\u0C80-\u0CFF]/.test(result.title || "")) anchor.setAttribute("lang", "kn");
+
+      // The picture the page publishes about itself, at the same address every
+      // site has served since 1999. We do not have the story's own image — the
+      // index stores text — so the source's mark stands in for it, and a card
+      // with no picture still has its title.
+      const thumb = document.createElement("img");
+      thumb.className = "news-thumb";
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.decoding = "async";
+      thumb.referrerPolicy = "no-referrer";
+      thumb.src = hostOf(result.url) ? `https://${hostOf(result.url)}/favicon.ico` : "";
+      thumb.addEventListener("error", () => thumb.remove());
+
+      const text = document.createElement("span");
+      text.className = "news-text";
+
+      const title = document.createElement("span");
+      title.className = "news-title";
+      title.textContent = result.title;
+      if (lang === "kn" && /[\u0C80-\u0CFF]/.test(result.title || "")) title.setAttribute("lang", "kn");
+
       const host = document.createElement("span");
       host.className = "news-host";
       host.textContent = hostOf(result.url);
-      item.append(anchor, host);
+
+      text.append(title, host);
+      anchor.append(thumb, text);
+      item.appendChild(anchor);
       list.appendChild(item);
     });
   };

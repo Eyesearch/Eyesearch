@@ -1,6 +1,6 @@
 {
-  "name": "eyesearch",
-  "short_name": "eyesearch",
+  "name": "Eyesearch",
+  "short_name": "Eyesearch",
   "description": "A unified search gateway: one query, live web results, clean cards.",
   "start_url": "./index.html",
   "scope": "./",

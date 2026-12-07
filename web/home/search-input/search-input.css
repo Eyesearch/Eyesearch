@@ -140,6 +140,16 @@
   filter: brightness(1.06);
 }
 
+/* On a desktop the button is the thing nobody presses: the field has focus, a
+   query runs on Enter, and the round blue circle next to it only competes with
+   the text. A pointer makes Enter obvious; a thumb does not, so the button
+   comes back on a phone. */
+@media (min-width: 641px) {
+  .search-submit {
+    display: none;
+  }
+}
+
 .search-hint {
   margin: 12px 0 0;
   font-size: 12.5px;

@@ -11,7 +11,7 @@
 // Bump this whenever a precached file changes. `activate` deletes every cache
 // whose name differs, so the old api-config.js — the one that pointed at the
 // dead Render host — is dropped instead of served forever.
-const CACHE_NAME = "eyesearch-v16";
+const CACHE_NAME = "eyesearch-v17";
 const OFFLINE_URL = "./index.html";
 
 const PRECACHE = [
@@ -119,7 +119,10 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request);
+      // `?v=` on a stylesheet or a script is a cache-buster, not a different
+      // file. Matching with the query ignored is what lets one precached copy
+      // serve both the versioned request and the bare one.
+      const cached = (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true }));
       if (cached) return cached;
       try {
         const response = await fetch(request);

@@ -72,6 +72,12 @@ const STRINGS = {
   noResultsTitle: "No results",
   noResultsFor: 'No results found for "{{query}}"',
   noResultsBody: "Try different words, a shorter query, or check the spelling.",
+  // The index knows a scheme exists and which site publishes it, even when it
+  // cannot read that site. Saying so is a better answer than "no results": the
+  // reader can go there, and the page is not claimed to be missing.
+  officialTitle: "This is published on {{domain}}",
+  officialBody: "We cannot read that site at the moment, so we have nothing to quote from it. The answer is not that it does not exist.",
+  officialOpen: "Open {{domain}}",
   degradedNotice: "Some providers did not respond, so these results may be incomplete.",
   more: "More",
   less: "Less",

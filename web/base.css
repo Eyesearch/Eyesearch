@@ -184,6 +184,30 @@ button {
   border-bottom: 0;
 }
 
+/* The mark, at the far left, where a product's mark goes. It is a link home, so
+   it is also the way back from the results page on a phone, where the back
+   arrow is easy to miss. */
+.app-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  text-decoration: none;
+}
+
+.app-logo img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.app-logo:hover {
+  background: var(--bg-subtle);
+}
+
 .app-bar-left {
   display: flex;
   align-items: center;

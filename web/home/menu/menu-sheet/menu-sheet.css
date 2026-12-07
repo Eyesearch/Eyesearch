@@ -11,6 +11,10 @@
    that appeared"; the menu is a place, and it is going to hold more sections
    than fit in a box. It takes 26% of a desktop window, with a floor and a
    ceiling so it neither disappears on a wide screen nor swallows a narrow one. */
+.menu-scrim {
+  display: none;
+}
+
 .menu-sheet {
   position: fixed;
   top: 0;
@@ -201,8 +205,21 @@
   left: 19px;
 }
 
-@media (max-width: 520px) {
+/* A phone gets half the screen, not most of it: the page stays visible beside
+   the menu, and the half that is still the page is how you close it. */
+@media (max-width: 640px) {
   .menu-sheet {
-    width: 86vw;
+    width: 50vw;
+    min-width: 210px;
+  }
+
+  /* The empty half, made tappable. Transparent on purpose — a dim would turn a
+     side panel into a modal. */
+  .menu-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: transparent;
   }
 }

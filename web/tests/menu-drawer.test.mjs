@@ -30,7 +30,7 @@ test("the drawer takes a quarter of the window, within limits", () => {
 test("the drawer is not a child of the app bar", () => {
   // backdrop-filter on the bar would become the containing block for a fixed
   // child, which is what made it a floating box.
-  assert.match(sheet, /document\.body\.append\(sheet\)/);
+  assert.match(sheet, /document\.body\.append\(scrim, sheet\)/);
   assert.doesNotMatch(sheet, /container\.append\(button, sheet\)/);
 });
 

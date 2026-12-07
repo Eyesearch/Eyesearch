@@ -11,7 +11,7 @@
 // Bump this whenever a precached file changes. `activate` deletes every cache
 // whose name differs, so the old api-config.js — the one that pointed at the
 // dead Render host — is dropped instead of served forever.
-const CACHE_NAME = "eyesearch-v17";
+const CACHE_NAME = "eyesearch-v18";
 const OFFLINE_URL = "./index.html";
 
 const PRECACHE = [

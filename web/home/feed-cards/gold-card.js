@@ -13,6 +13,16 @@ import { fetchGold } from "../../config/api-config.js";
 import { t, onLangChange } from "../menu/language-selector/lang-switcher.js";
 
 
+/** "7 Dec 2026, 9:41 pm" from the quote's timestamp, or the raw value if it is not one. */
+function formatAsOf(value, lang) {
+  const stamp = value ? new Date(value) : null;
+  if (!stamp || Number.isNaN(stamp.getTime())) return value || "";
+  return new Intl.DateTimeFormat(lang === "kn" ? "kn-IN" : "en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(stamp);
+}
+
 /**
  * @param {HTMLElement} container
  * @param {{refreshMs?: number}} options
@@ -77,7 +87,9 @@ export function mountGoldCard(container, options = {}) {
 
     const when = document.createElement("p");
     when.className = "feed-muted gold-when";
-    when.textContent = `${t("goldAsOf")} ${snapshot.asOf}`;
+    // The gateway sends the quote's own timestamp; a raw ISO string in a card
+    // is a machine's idea of a date.
+    when.textContent = `${t("goldAsOf")} ${formatAsOf(snapshot.asOf, lang)}`;
 
     body.append(price, unit, carat, when);
   };

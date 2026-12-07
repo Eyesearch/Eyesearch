@@ -58,3 +58,9 @@ test("a page with no icon still shows its title", () => {
 test("the new card is in the precache", () => {
   assert.match(sw, /"\.\/home\/feed-cards\/gold-card\.js"/);
 });
+
+test("the quote's timestamp is shown as a date, not as ISO", () => {
+  assert.match(gold, /function formatAsOf\(/);
+  assert.match(gold, /new Intl\.DateTimeFormat\(lang === "kn" \? "kn-IN" : "en-IN", \{\s*dateStyle: "medium",\s*timeStyle: "short",/);
+  assert.match(gold, /formatAsOf\(snapshot\.asOf, lang\)/);
+});

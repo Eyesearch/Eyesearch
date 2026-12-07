@@ -87,12 +87,14 @@ export function mountMenuSheet(container, options = {}) {
 
   function close() {
     sheet.hidden = true;
+    scrim.hidden = true;
     button.setAttribute("aria-expanded", "false");
     showList();
   }
 
   function open() {
     sheet.hidden = false;
+    scrim.hidden = false;
     button.setAttribute("aria-expanded", "true");
     showList();
   }
@@ -132,8 +134,17 @@ export function mountMenuSheet(container, options = {}) {
   // element the containing block for `position: fixed` descendants. A drawer
   // left inside the bar would be positioned against the bar instead of the
   // window, which is exactly the floating box this is replacing.
+  // A tap on the half of the screen the drawer does not cover closes it. The
+  // document click handler below does that too, but it lets the tap land on
+  // whatever was underneath — a quick link, the search field. On a phone the
+  // drawer covers half the width, so this catches the other half.
+  const scrim = document.createElement("div");
+  scrim.className = "menu-scrim";
+  scrim.hidden = true;
+  scrim.addEventListener("click", () => close());
+
   container.append(button);
-  document.body.append(sheet);
+  document.body.append(scrim, sheet);
   sheet.append(list, body);
   return { open, close };
 }

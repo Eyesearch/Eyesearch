@@ -168,7 +168,8 @@ button {
 .app-bar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  /* Above the menu drawer, so the ☰ that opened it is also the way out. */
+  z-index: 40;
   /* Two clusters, not three: the centre column held the wordmark, and with it
      gone a 1fr auto 1fr grid would leave a gap in the middle of the bar. */
   display: flex;
@@ -287,9 +288,12 @@ button {
 
 .home-title {
   margin: 0;
-  font-size: clamp(26px, 5.5vw, 38px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  /* The one word that names the product, on the one screen that has room for
+     it. It was set at the size of a section heading. */
+  font-size: clamp(38px, 8vw, 64px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
 .home-tagline {

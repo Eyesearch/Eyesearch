@@ -126,7 +126,14 @@ export function mountMenuSheet(container, options = {}) {
     if (!body.hidden) showList();
   });
 
-  container.append(button, sheet);
+  // The button stays in the app bar; the drawer hangs off the body.
+  //
+  // Not a preference: the app bar sets `backdrop-filter`, and a filter makes its
+  // element the containing block for `position: fixed` descendants. A drawer
+  // left inside the bar would be positioned against the bar instead of the
+  // window, which is exactly the floating box this is replacing.
+  container.append(button);
+  document.body.append(sheet);
   sheet.append(list, body);
   return { open, close };
 }

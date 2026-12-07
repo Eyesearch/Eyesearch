@@ -399,6 +399,24 @@ button {
   font-size: 14px;
 }
 
+/* The site that publishes an answer we cannot read. It is a link, not a
+   suggestion, so it is given the weight of one. */
+.official-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.35));
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.official-link:hover,
+.official-link:focus-visible {
+  border-color: var(--accent, currentColor);
+}
+
 .notice {
   margin: 14px 0 0;
   padding: 12px 14px;

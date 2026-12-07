@@ -139,6 +139,37 @@ function renderEmpty(title, text) {
   els.cards.appendChild(wrap);
 }
 
+/**
+ * The answer when the index holds nothing but knows who publishes it.
+ *
+ * "No results" and "we cannot read this site" are different statements, and the
+ * reader can act on the second one. The gateway says which site it is; this
+ * shows it as a link instead of leaving the page empty.
+ */
+function renderOfficial(official) {
+  if (!els.cards || !official || !official.domain) return false;
+  els.cards.textContent = "";
+  const wrap = document.createElement("div");
+  wrap.className = "empty-state";
+
+  const heading = document.createElement("h3");
+  heading.textContent = t("officialTitle").replace("{{domain}}", official.domain);
+
+  const body = document.createElement("p");
+  body.textContent = t("officialBody");
+
+  const link = document.createElement("a");
+  link.className = "official-link";
+  link.href = `https://${official.domain}/`;
+  link.rel = "noopener noreferrer";
+  link.target = "_blank";
+  link.textContent = t("officialOpen").replace("{{domain}}", official.domain);
+
+  wrap.append(heading, body, link);
+  els.cards.appendChild(wrap);
+  return true;
+}
+
 function renderError(error) {
   if (!els.cards) return;
   els.cards.textContent = "";
@@ -364,6 +395,9 @@ async function runSearch(query, { tab = state.tab } = {}) {
 function renderPayload(payload, query, tab) {
   const results = payload.results || [];
   if (results.length === 0) {
+    // A named scheme the index knows but cannot read is answered with the site
+    // that publishes it, not with an empty page.
+    if (renderOfficial(payload.official)) return;
     renderEmpty(t("noResultsFor").replace("{{query}}", query), t("noResultsBody"));
     return;
   }

@@ -1,0 +1,30 @@
+// The name is capitalised, and the line under it is gone.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const web = new URL("../", import.meta.url);
+const html = readFileSync(new URL("index.html", web), "utf8");
+const css = readFileSync(new URL("base.css", web), "utf8");
+const strings = readFileSync(new URL("home/menu/language-selector/lang-switcher.js", web), "utf8");
+
+test("the name starts with a capital", () => {
+  assert.match(html, /<h1 class="home-title">Eyesearch<\/h1>/);
+  assert.doesNotMatch(html, />eyesearch</);
+});
+
+test("the tagline is gone from the page", () => {
+  assert.doesNotMatch(html, /home-tagline/);
+  assert.doesNotMatch(html, /data-i18n="tagline"/);
+});
+
+test("the tagline is gone from the stylesheet and the strings", () => {
+  assert.doesNotMatch(css, /\.home-tagline\s*\{/);
+  assert.doesNotMatch(strings, /tagline:/);
+});
+
+test("the heading keeps the space the tagline used to give it", () => {
+  const rule = css.match(/\.home-title \{([\s\S]*?)\}/)[1];
+  assert.match(rule, /margin: 0 0 26px/);
+});

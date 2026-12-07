@@ -287,19 +287,16 @@ button {
 }
 
 .home-title {
-  margin: 0;
   /* The one word that names the product, on the one screen that has room for
-     it. It was set at the size of a section heading. */
+     it. It was set at the size of a section heading.
+
+     The 26px below it used to come from the tagline's margin; the tagline is
+     gone, so the heading carries it. */
+  margin: 0 0 26px;
   font-size: clamp(38px, 8vw, 64px);
   font-weight: 650;
   letter-spacing: -0.04em;
   line-height: 1.02;
-}
-
-.home-tagline {
-  margin: 10px 0 26px;
-  color: var(--text-muted);
-  font-size: 15px;
 }
 
 .mount-media {

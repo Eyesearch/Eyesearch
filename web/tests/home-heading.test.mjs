@@ -26,5 +26,5 @@ test("the tagline is gone from the stylesheet and the strings", () => {
 
 test("the heading keeps the space the tagline used to give it", () => {
   const rule = css.match(/\.home-title \{([\s\S]*?)\}/)[1];
-  assert.match(rule, /margin: 0 0 26px/);
+  assert.match(rule, /margin: 0 0 40px/);
 });

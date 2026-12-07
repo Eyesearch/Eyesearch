@@ -73,6 +73,34 @@ const CATEGORY_LABELS = Object.freeze({
  * a news item without opening either. `web` is the default rather than a gap:
  * a card with no chip looks like a bug next to one that has it.
  */
+/**
+ * "Crawled 2 days ago" from an ISO timestamp, or "" when there is no usable one.
+ *
+ * The card states the age rather than the date: a reader judging whether a page
+ * is current thinks in "how long ago", and a timestamp in another timezone is
+ * one more thing to convert. Anything older than a month is given in months,
+ * because "37 days ago" is not easier to read than "a month ago".
+ */
+function crawledLabel(stamp) {
+  if (!stamp || typeof stamp !== "string") return "";
+  const then = new Date(stamp);
+  if (Number.isNaN(then.getTime())) return "";
+
+  const minutes = Math.floor((Date.now() - then.getTime()) / 60000);
+  if (minutes < 1) return "Crawled just now";
+  if (minutes < 60) return `Crawled ${minutes} min ago`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `Crawled ${hours} ${hours === 1 ? "hour" : "hours"} ago`;
+
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "Crawled yesterday";
+  if (days < 31) return `Crawled ${days} days ago`;
+
+  const months = Math.floor(days / 30);
+  return `Crawled ${months} ${months === 1 ? "month" : "months"} ago`;
+}
+
 function categoryOf(result) {
   // The server sends a short code from the sixteen the classifier assigns. The
   // badge shows the readable label; an unknown code is shown as itself rather
@@ -412,6 +440,17 @@ export function createWebCard(result, options = {}) {
       attribution.append(label);
     }
     body.appendChild(attribution);
+  }
+
+  // When we last crawled the page. An index cannot promise a page is current,
+  // so it says how old it is and lets the reader judge — "2 days ago" is a fact,
+  // "live" would be a claim we cannot support.
+  const crawled = crawledLabel(result.indexed_at);
+  if (crawled) {
+    const age = document.createElement("div");
+    age.className = "card-crawled";
+    age.textContent = crawled;
+    body.appendChild(age);
   }
 
   // Structured facts a card can state outright — a phone number, a PIN code, a

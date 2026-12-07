@@ -326,6 +326,9 @@ export async function searchWeb(query, options = {}) {
     // The knowledge panel. These were being dropped here, so the renderer that
     // draws the hero and the chips never received them — the panel was built,
     // tested against its own renderer, and never reached a reader.
+    // When the pages in this page of results were crawled. An index cannot
+    // promise a page is current, so it says how old it is instead.
+    indexed_at: typeof payload.indexed_at === "string" ? payload.indexed_at : null,
     knowledge_cards: Array.isArray(payload.knowledge_cards) ? payload.knowledge_cards : [],
     primary_card:
       payload.primary_card && typeof payload.primary_card === "object" ? payload.primary_card : null,

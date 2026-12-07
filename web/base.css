@@ -399,6 +399,13 @@ button {
   font-size: 14px;
 }
 
+/* How old the page is. Quiet: it is a fact about the card, not a warning. */
+.card-crawled {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 /* The site that publishes an answer we cannot read. It is a link, not a
    suggestion, so it is given the weight of one. */
 .official-link {

@@ -295,11 +295,24 @@ button {
    it belongs where the product is announced — not in the bar, which holds
    controls and only controls. */
 .home-brand {
-  display: inline-flex;
+  /* flex, not inline-flex: the heading is a block, and an inline container is
+     at the mercy of how the engine blockifies it. A flex row is unambiguous. */
+  display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
   gap: 14px;
+  margin: 0 0 40px;
   text-decoration: none;
   color: inherit;
+}
+
+/* An anchor underlines its contents; the name is not a link to be underlined,
+   it is a wordmark that happens to be one. */
+.home-brand,
+.home-brand:hover,
+.home-brand .home-title {
+  text-decoration: none;
 }
 
 .home-brand-mark {
@@ -311,11 +324,9 @@ button {
 
 .home-title {
   /* The one word that names the product, on the one screen that has room for
-     it. It was set at the size of a section heading.
-
-     The 26px below it used to come from the tagline's margin; the tagline is
-     gone, so the heading carries it. */
-  margin: 0 0 40px;
+     it. It sits in a row with the mark, and the space below the pair belongs
+     to the row, not to the heading. */
+  margin: 0;
   font-size: clamp(38px, 8vw, 64px);
   font-weight: 650;
   letter-spacing: -0.04em;

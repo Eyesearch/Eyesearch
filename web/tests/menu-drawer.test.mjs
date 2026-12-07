@@ -47,7 +47,7 @@ test("the theme button draws an svg rather than typing an emoji", () => {
 });
 
 test("the product name is set larger than a section heading", () => {
-  const rule = base.match(/\.home-title \{([\s\S]*?)\}/)[1];
+  const rule = base.match(/^\.home-title \{([\s\S]*?)\}/m)[1];
   const size = Number(rule.match(/clamp\(\s*(\d+)px/)[1]);
   assert.ok(size >= 38, `the title starts at ${size}px`);
 });

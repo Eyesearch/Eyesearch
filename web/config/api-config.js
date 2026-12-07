@@ -77,6 +77,10 @@ export const API_CONFIG = Object.freeze({
   searchPath: "/v1/search",
   retrievePath: "/v1/retrieve",
   suggestPath: "/v1/suggest",
+  // The two home cards. Their sources refuse a cross-origin `fetch` from a
+  // page, so the gateway reads them and we ask the gateway.
+  newsPath: "/v1/feed/news",
+  goldPath: "/v1/feed/gold",
   // Autocomplete is cheap but not free: a short debounce and a floor of two
   // characters keep the address bar quiet while typing.
   suggestDebounceMs: 250,
@@ -314,6 +318,48 @@ export async function fetchSuggestions(query, options = {}) {
  *   cache_hit?: boolean, providers?: Record<string, number>, failed_providers?: string[],
  *   total_estimate?: number}>}
  */
+/**
+ * The newest headlines, as the gateway read them.
+ *
+ * @param {{lang?: string, limit?: number, signal?: AbortSignal}} options
+ * @returns {Promise<Array<{title: string, url: string, thumbnail: string, channel: string, published: string}>>}
+ */
+export async function fetchNews(options = {}) {
+  const params = new URLSearchParams();
+  if (options.lang) params.set("lang", options.lang);
+  if (Number(options.limit) > 0) params.set("limit", String(Math.min(Number(options.limit), 20)));
+  const suffix = params.toString() ? `?${params.toString()}` : "";
+  const payload = await request(`${API_CONFIG.baseUrl}${API_CONFIG.newsPath}${suffix}`, {
+    method: "GET",
+    signal: options.signal,
+    timeoutMs: options.timeoutMs,
+  });
+  return Array.isArray(payload.items) ? payload.items : [];
+}
+
+/**
+ * The gold rate, computed by the gateway from a quote and a rate.
+ *
+ * @param {{signal?: AbortSignal}} options
+ */
+export async function fetchGold(options = {}) {
+  const payload = await request(`${API_CONFIG.baseUrl}${API_CONFIG.goldPath}`, {
+    method: "GET",
+    signal: options.signal,
+    timeoutMs: options.timeoutMs,
+  });
+  const per10g24 = Number(payload.per_10g_24k);
+  const per10g22 = Number(payload.per_10g_22k);
+  if (!Number.isFinite(per10g24) || !Number.isFinite(per10g22)) {
+    throw new ApiError("bad_response", "The gateway did not send a rate.", 502);
+  }
+  return {
+    per10g24,
+    per10g22,
+    asOf: typeof payload.as_of === "string" ? payload.as_of : "",
+  };
+}
+
 export async function searchWeb(query, options = {}) {
   const payload = await request(buildSearchUrl(query, options.limit, options.page), {
     method: "GET",

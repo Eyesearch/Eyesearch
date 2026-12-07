@@ -1,23 +1,17 @@
 /**
  * home/feed-cards — the gold rate, fetched rather than typed.
  *
- * Two free sources with no key and CORS open, which is why they are the ones
- * used: `api.gold-api.com` quotes gold in US dollars an ounce, and
- * `api.frankfurter.app` (ECB reference rates) gives dollars to rupees. The card
- * does the arithmetic — ₹ per 10 grams, 22 and 24 carat — and states the day it
- * is for, because a gold rate without a time is not a rate.
+ * The gateway reads the quote and the exchange rate and does the arithmetic;
+ * this card asks `/v1/feed/gold` and renders the answer. It cannot do the fetch
+ * itself: the quote's source refuses a cross-origin request from a page.
  *
- * Neither source is quoted on the page as an authority. If either call fails
- * the card says so and offers a retry; a stale number shown as current is worse
- * than no number.
+ * If the call fails the card says so and offers a retry. A stale number shown
+ * as current is worse than no number.
  */
 
+import { fetchGold } from "../../config/api-config.js";
 import { t, onLangChange } from "../menu/language-selector/lang-switcher.js";
 
-const OUNCE_GRAMS = 31.1034768;
-const TEN_GRAMS = 10;
-const PURITY_24 = 0.999;
-const PURITY_22 = 0.916;
 
 /**
  * @param {HTMLElement} container
@@ -92,36 +86,8 @@ export function mountGoldCard(container, options = {}) {
     snapshot = null;
     render();
     try {
-      const [goldResponse, fxResponse] = await Promise.all([
-        fetch("https://api.gold-api.com/price/XAU", { headers: { Accept: "application/json" } }),
-        fetch("https://api.frankfurter.app/latest?from=USD&to=INR", {
-          headers: { Accept: "application/json" },
-        }),
-      ]);
-      if (!goldResponse.ok) throw new Error(`gold HTTP ${goldResponse.status}`);
-      if (!fxResponse.ok) throw new Error(`fx HTTP ${fxResponse.status}`);
-
-      const gold = await goldResponse.json();
-      const fx = await fxResponse.json();
-
-      const usdPerOunce = Number(gold && gold.price);
-      const usdToInr = Number(fx && fx.rates && fx.rates.INR);
-      if (!Number.isFinite(usdPerOunce) || !Number.isFinite(usdToInr)) {
-        throw new Error("malformed payload");
-      }
-
-      const inrPerGram24 = (usdPerOunce * usdToInr) / OUNCE_GRAMS;
-      // The quote's own time, not the browser's clock: a rate dated by the
-      // reader's clock looks fresher than the number behind it.
-      const quotedAt = gold.updatedAt ? new Date(gold.updatedAt) : null;
-      snapshot = {
-        per10g24: Math.round(inrPerGram24 * TEN_GRAMS * PURITY_24),
-        per10g22: Math.round(inrPerGram24 * TEN_GRAMS * PURITY_22),
-        asOf: new Intl.DateTimeFormat("en-IN", {
-          dateStyle: "medium",
-          timeStyle: "short",
-        }).format(quotedAt && !Number.isNaN(quotedAt.getTime()) ? quotedAt : new Date()),
-      };
+      const rate = await fetchGold();
+      snapshot = { per10g24: rate.per10g24, per10g22: rate.per10g22, asOf: rate.asOf };
     } catch (error) {
       snapshot = { error: error && error.message ? error.message : "failed" };
     }

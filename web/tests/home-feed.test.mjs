@@ -22,12 +22,10 @@ test("the pair stays side by side down to a narrow phone", () => {
   assert.match(rule, /grid-template-columns: 1fr 1fr/);
 });
 
-test("the gold rate is computed from a quote and a rate, not typed", () => {
-  assert.match(gold, /api\.gold-api\.com\/price\/XAU/);
-  assert.match(gold, /api\.frankfurter\.app\/latest\?from=USD&to=INR/);
-  assert.match(gold, /OUNCE_GRAMS = 31\.1034768/);
-  assert.match(gold, /PURITY_24 = 0\.999/);
-  assert.match(gold, /PURITY_22 = 0\.916/);
+test("the card asks the gateway, because the quote refuses a cross-origin fetch", () => {
+  assert.match(gold, /import \{ fetchGold \} from "\.\.\/\.\.\/config\/api-config\.js"/);
+  assert.match(gold, /const rate = await fetchGold\(\)/);
+  assert.doesNotMatch(gold, /api\.gold-api\.com/, "the browser is still calling the quote directly");
 });
 
 test("a failed fetch says so and offers a retry, never a stale number", () => {
@@ -35,8 +33,8 @@ test("a failed fetch says so and offers a retry, never a stale number", () => {
   assert.match(gold, /retry\.addEventListener\("click", \(\) => load\(\)\)/);
 });
 
-test("the rate is dated", () => {
-  assert.match(gold, /asOf: new Intl\.DateTimeFormat/);
+test("the rate is dated from the quote the gateway read", () => {
+  assert.match(gold, /asOf: rate\.asOf/);
   assert.match(gold, /goldAsOf/);
 });
 
@@ -44,6 +42,13 @@ test("a news item is a thumbnail, a title and its source", () => {
   assert.match(news, /thumb\.className = "news-thumb"/);
   assert.match(news, /text\.append\(title, host\)/);
   assert.match(news, /anchor\.append\(thumb, text\)/);
+  assert.match(news, /thumb\.src = typeof result\.thumbnail === "string"/);
+  assert.match(news, /host\.textContent = result\.channel/);
+});
+
+test("the news card asks the gateway, not the search index", () => {
+  assert.match(news, /import \{ fetchNews \} from "\.\.\/\.\.\/config\/api-config\.js"/);
+  assert.doesNotMatch(news, /searchWeb\(/);
 });
 
 test("a page with no icon still shows its title", () => {

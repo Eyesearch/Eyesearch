@@ -1,13 +1,14 @@
 /**
  * home/feed-cards — live headlines.
  *
- * There is no news API in the stack, so this card asks our own gateway for
- * "top headlines India" and renders the first few results as links. That keeps
- * the card genuinely live and exercises the same retrieval path the search page
- * uses, with the same degraded handling.
+ * The card asks the gateway for `/v1/feed/news`, which reads the news channels'
+ * YouTube feeds on the server. The browser cannot read those feeds itself —
+ * they carry no CORS header — and a headline list built from an index is a list
+ * of yesterday's pages. Each item is the video's own picture, its title and the
+ * channel that published it.
  */
 
-import { searchWeb } from "../../config/api-config.js";
+import { fetchNews } from "../../config/api-config.js";
 import { t, onLangChange } from "../menu/language-selector/lang-switcher.js";
 
 const HEADLINE_QUERY = { en: "top news headlines India today", kn: "ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ ಭಾರತ" };
@@ -77,18 +78,17 @@ export function mountNewsCard(container, options = {}) {
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
 
-      // The picture the page publishes about itself, at the same address every
-      // site has served since 1999. We do not have the story's own image — the
-      // index stores text — so the source's mark stands in for it, and a card
-      // with no picture still has its title.
+      // The video's own frame, from the feed. A story with no picture keeps its
+      // title and loses only the image.
       const thumb = document.createElement("img");
       thumb.className = "news-thumb";
       thumb.alt = "";
       thumb.loading = "lazy";
       thumb.decoding = "async";
       thumb.referrerPolicy = "no-referrer";
-      thumb.src = hostOf(result.url) ? `https://${hostOf(result.url)}/favicon.ico` : "";
-      thumb.addEventListener("error", () => thumb.remove());
+      thumb.src = typeof result.thumbnail === "string" ? result.thumbnail : "";
+      if (!thumb.src) thumb.remove();
+      else thumb.addEventListener("error", () => thumb.remove());
 
       const text = document.createElement("span");
       text.className = "news-text";
@@ -100,7 +100,7 @@ export function mountNewsCard(container, options = {}) {
 
       const host = document.createElement("span");
       host.className = "news-host";
-      host.textContent = hostOf(result.url);
+      host.textContent = result.channel || hostOf(result.url);
 
       text.append(title, host);
       anchor.append(thumb, text);
@@ -115,9 +115,8 @@ export function mountNewsCard(container, options = {}) {
     render();
     const lang = document.documentElement.lang === "kn" ? "kn" : "en";
     try {
-      const payload = await searchWeb(HEADLINE_QUERY[lang], { limit });
-      items = (payload.results || []).slice(0, limit);
-      if (items.length === 0) failed = true;
+      items = await fetchNews({ lang, limit });
+      if (!items.length) failed = true;
     } catch (error) {
       failed = true;
     }

@@ -6,7 +6,7 @@
  * input box at the bottom keeps the same conversation going.
  */
 
-import { t } from "../../menu/language-selector/lang-switcher.js";
+import { t } from "../../home/menu/language-selector/lang-switcher.js";
 
 function escapeHtml(value) {
   return String(value)

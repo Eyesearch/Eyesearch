@@ -6,7 +6,7 @@
  * Links are data, not markup, so the list is trivial to change.
  */
 
-import { t, onLangChange } from "../../menu/language-selector/lang-switcher.js";
+import { t, onLangChange } from "../menu/language-selector/lang-switcher.js";
 
 const LINKS = [
   { label: { en: "Wikipedia", kn: "ವಿಕಿಪೀಡಿಯ" }, href: "https://en.wikipedia.org", tile: "W", tint: "#4a5568" },

@@ -12,7 +12,7 @@
  */
 
 import { API_CONFIG, fetchSuggestions } from "../../config/api-config.js";
-import { t } from "../../menu/language-selector/lang-switcher.js";
+import { t } from "../menu/language-selector/lang-switcher.js";
 
 const SEARCH_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';

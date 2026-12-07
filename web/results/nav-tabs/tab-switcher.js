@@ -6,7 +6,7 @@
  * would receive. The component only reports the active tab.
  */
 
-import { t, onLangChange } from "../../menu/language-selector/lang-switcher.js";
+import { t, onLangChange } from "../../home/menu/language-selector/lang-switcher.js";
 
 // AI Mode leads the bar; "All" stays the default the user lands on.
 export const TABS = ["ai", "all"];

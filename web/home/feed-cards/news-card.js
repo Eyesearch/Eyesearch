@@ -8,7 +8,7 @@
  */
 
 import { searchWeb } from "../../config/api-config.js";
-import { t, onLangChange } from "../../menu/language-selector/lang-switcher.js";
+import { t, onLangChange } from "../menu/language-selector/lang-switcher.js";
 
 const HEADLINE_QUERY = { en: "top news headlines India today", kn: "ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ ಭಾರತ" };
 

@@ -47,17 +47,13 @@
        a control, and controls belong with the other controls. -->
   <header class="app-bar">
     <div class="app-bar-left">
-      <a class="app-logo" href="./" data-action="go-home" aria-label="Eyesearch home">
-        <img src="./assets/icons/logo-mark.png" alt="" width="28" height="28" />
-        <span class="app-logo-text">Eyesearch</span>
-      </a>
+      <div class="mount mount-menu" data-mount="menu"></div>
       <button class="icon-button back-button" type="button" data-action="go-home" aria-label="Back to home" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
 
     <div class="app-bar-right">
-      <div class="mount mount-menu" data-mount="menu"></div>
       <div class="mount mount-theme" data-mount="theme"></div>
       <button class="icon-button" type="button" data-action="toggle-profile" aria-expanded="false" aria-controls="profile-panel" aria-label="Profile and history">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.9-3.5 3.8-5.4 7.2-5.4s6.3 1.9 7.2 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -75,7 +71,10 @@
     <!-- 1. home -->
     <section class="home" id="home-section" aria-label="Search">
       <div class="home-inner">
-        <h1 class="home-title">Eyesearch</h1>
+        <a class="home-brand" href="./" data-action="go-home" aria-label="Eyesearch home">
+          <img class="home-brand-mark" src="./assets/icons/logo-mark.png" alt="" width="56" height="56" />
+          <h1 class="home-title">Eyesearch</h1>
+        </a>
 
         <div class="mount" data-mount="search-input"></div>
         <div class="mount" data-mount="quick-links"></div>
@@ -106,6 +105,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=15"></script>
+  <script type="module" src="./app.js?v=16"></script>
 </body>
 </html>

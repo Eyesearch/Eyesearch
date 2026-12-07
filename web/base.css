@@ -187,44 +187,6 @@ button {
 /* The mark, at the far left, where a product's mark goes. It is a link home, so
    it is also the way back from the results page on a phone, where the back
    arrow is easy to miss. */
-.app-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  flex: 0 0 auto;
-  height: 34px;
-  padding: 0 8px 0 3px;
-  border-radius: 9px;
-  text-decoration: none;
-  color: var(--text);
-}
-
-.app-logo img {
-  display: block;
-  width: 28px;
-  height: 28px;
-}
-
-/* The name, set in the bar as the product's name rather than as a heading. */
-.app-logo-text {
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.app-logo:hover {
-  background: var(--bg-subtle);
-}
-
-/* A phone has no room for the name beside the mark; the mark alone is enough
-   to recognise, and the heading below says the rest. */
-@media (max-width: 420px) {
-  .app-logo-text {
-    display: none;
-  }
-}
-
 .app-bar-left {
   display: flex;
   align-items: center;
@@ -327,6 +289,24 @@ button {
   width: 100%;
   max-width: var(--maxw);
   text-align: center;
+}
+
+/* The mark and the name, side by side, centred. The mark is the product's, and
+   it belongs where the product is announced — not in the bar, which holds
+   controls and only controls. */
+.home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-brand-mark {
+  display: block;
+  width: clamp(40px, 7vw, 56px);
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .home-title {

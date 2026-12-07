@@ -22,7 +22,7 @@ test("the mark sits beside the name, in the hero", () => {
 });
 
 test("the mark is an image with no alt text to read twice", () => {
-  assert.match(html, /<img class="home-brand-mark" src="\.\/assets\/icons\/logo-mark\.png" alt=""/);
+  assert.match(html, /<img class="home-brand-mark" src="\.\/assets\/icons\/logo-mark\.png\?v=\d+" alt=""/);
 });
 
 test("it is styled where it now lives", () => {
@@ -36,7 +36,7 @@ test("it is in the precache, so it is there offline", () => {
 });
 
 test("the tab icon is the new mark", () => {
-  assert.match(html, /<link rel="icon" href="\.\/assets\/icons\/logo-32\.png"/);
-  assert.match(html, /<link rel="apple-touch-icon" href="\.\/assets\/icons\/logo-180\.png"/);
+  assert.match(html, /<link rel="icon" href="\.\/assets\/icons\/logo-32\.png\?v=\d+"/);
+  assert.match(html, /<link rel="apple-touch-icon" href="\.\/assets\/icons\/logo-180\.png\?v=\d+"/);
   assert.doesNotMatch(html, /favicon\.svg/);
 });

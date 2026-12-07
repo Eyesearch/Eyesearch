@@ -190,12 +190,13 @@ button {
 .app-logo {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 9px;
   flex: 0 0 auto;
-  width: 34px;
   height: 34px;
+  padding: 0 8px 0 3px;
   border-radius: 9px;
   text-decoration: none;
+  color: var(--text);
 }
 
 .app-logo img {
@@ -204,8 +205,24 @@ button {
   height: 28px;
 }
 
+/* The name, set in the bar as the product's name rather than as a heading. */
+.app-logo-text {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
 .app-logo:hover {
   background: var(--bg-subtle);
+}
+
+/* A phone has no room for the name beside the mark; the mark alone is enough
+   to recognise, and the heading below says the rest. */
+@media (max-width: 420px) {
+  .app-logo-text {
+    display: none;
+  }
 }
 
 .app-bar-left {

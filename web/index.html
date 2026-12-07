@@ -24,8 +24,8 @@
     title="Eyesearch"
     href="https://eyesearch.duckdns.org/opensearch.xml"
   />
-  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./assets/icons/favicon.svg" />
+  <link rel="icon" href="./assets/icons/logo-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="./assets/icons/logo-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -42,21 +42,22 @@
 <body>
   <a class="skip-link" href="#results-region">Skip to results</a>
 
-  <!-- Top bar: menu · back arrow on the left, theme + profile on the right.
-       The wordmark is not here: the home card already says "Eyesearch", and a
-       bar that repeats it above the heading says it twice on one screen. -->
+  <!-- Top bar: the mark and the name on the left, every control on the right.
+       The menu used to sit beside the mark and read as part of the logo; it is
+       a control, and controls belong with the other controls. -->
   <header class="app-bar">
     <div class="app-bar-left">
       <a class="app-logo" href="./" data-action="go-home" aria-label="Eyesearch home">
         <img src="./assets/icons/logo-mark.png" alt="" width="28" height="28" />
+        <span class="app-logo-text">Eyesearch</span>
       </a>
-      <div class="mount mount-menu" data-mount="menu"></div>
       <button class="icon-button back-button" type="button" data-action="go-home" aria-label="Back to home" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
 
     <div class="app-bar-right">
+      <div class="mount mount-menu" data-mount="menu"></div>
       <div class="mount mount-theme" data-mount="theme"></div>
       <button class="icon-button" type="button" data-action="toggle-profile" aria-expanded="false" aria-controls="profile-panel" aria-label="Profile and history">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.9-3.5 3.8-5.4 7.2-5.4s6.3 1.9 7.2 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -105,6 +106,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=14"></script>
+  <script type="module" src="./app.js?v=15"></script>
 </body>
 </html>

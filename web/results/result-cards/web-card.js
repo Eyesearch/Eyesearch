@@ -442,6 +442,35 @@ export function createWebCard(result, options = {}) {
     body.appendChild(attribution);
   }
 
+  // The actions the page itself offers — Apply Online, Track Status, Login.
+  // These are the reason someone searched for a government page: they came to
+  // do the thing, not to read about it. The parser found them at crawl time and
+  // the card has been ignoring them.
+  const actions = Array.isArray(result.sitelinks) ? result.sitelinks : [];
+  const usable = actions.filter(
+    (link) =>
+      link &&
+      typeof link.url === "string" &&
+      /^https?:\/\//i.test(link.url) &&
+      typeof link.label === "string" &&
+      link.label.trim(),
+  );
+  if (usable.length) {
+    const row = document.createElement("div");
+    row.className = "card-sitelinks";
+    usable.slice(0, 4).forEach((link) => {
+      const button = document.createElement("a");
+      const intent = String(link.intent || "open").trim() || "open";
+      button.className = `card-sitelink card-sitelink-${intent}`;
+      button.href = link.url;
+      button.target = "_blank";
+      button.rel = "noopener noreferrer";
+      button.textContent = link.label.trim();
+      row.appendChild(button);
+    });
+    body.appendChild(row);
+  }
+
   // When we last crawled the page. An index cannot promise a page is current,
   // so it says how old it is and lets the reader judge — "2 days ago" is a fact,
   // "live" would be a claim we cannot support.

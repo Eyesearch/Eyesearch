@@ -399,6 +399,36 @@ button {
   font-size: 14px;
 }
 
+/* The actions a page offers. Small, but the reason the reader came. */
+.card-sitelinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card-sitelink {
+  padding: 7px 13px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.35));
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.card-sitelink:hover,
+.card-sitelink:focus-visible {
+  border-color: var(--accent, currentColor);
+}
+
+/* The one action a reader most often came for. */
+.card-sitelink-apply,
+.card-sitelink-pay {
+  border-color: var(--accent, currentColor);
+  font-weight: 500;
+}
+
 /* How old the page is. Quiet: it is a fact about the card, not a warning. */
 .card-crawled {
   margin-top: 8px;

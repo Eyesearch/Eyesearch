@@ -3,13 +3,26 @@
  *
  * Starts on the system theme (`prefers-color-scheme`), and a single click
  * flips to the opposite of what is currently rendered, persisting that explicit
- * choice in localStorage. The icon shows what a click will give you: 🌙 to go
- * dark, ☀️ to go light.
+ * choice in localStorage. The icon shows what a click will give you: a moon to
+ * go dark, a sun to go light.
  */
 
 const STORAGE_KEY = "eyesearch:theme";
-const MOON = "\u{1F319}";
-const SUN = "\u2600\uFE0F";
+
+// Drawn, not typed. An emoji is rendered by the operating system in its own
+// font and its own colour, so it ignores the theme and sits at a different
+// weight from every other icon in the bar.
+const MOON_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6Z"/></svg>';
+
+const SUN_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+  '<circle cx="12" cy="12" r="4.1"/>' +
+  '<path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2' +
+  'M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>';
 
 const media =
   typeof window !== "undefined" && window.matchMedia
@@ -89,7 +102,7 @@ export function mountThemeToggle(container) {
   const sync = () => {
     const resolved = resolvedTheme();
     const next = resolved === "dark" ? "light" : "dark";
-    button.textContent = next === "dark" ? MOON : SUN;
+    button.innerHTML = next === "dark" ? MOON_SVG : SUN_SVG;
     button.setAttribute("aria-label", next === "dark" ? "Switch to dark theme" : "Switch to light theme");
     button.setAttribute("title", next === "dark" ? "Dark theme" : "Light theme");
     button.setAttribute("aria-pressed", String(resolved === "dark"));

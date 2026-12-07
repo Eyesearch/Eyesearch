@@ -213,6 +213,18 @@
     min-width: 210px;
   }
 
+  /* A row of label plus switch does not fit a half-width drawer: the switch
+     ends up clipped by the edge. Stacked, both are whole. */
+  .menu-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .menu-switch {
+    margin-left: 0;
+  }
+
   /* The empty half, made tappable. Transparent on purpose — a dim would turn a
      side panel into a modal. */
   .menu-scrim {

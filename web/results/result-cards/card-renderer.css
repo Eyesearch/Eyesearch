@@ -183,6 +183,55 @@
   white-space: nowrap;
 }
 
+/* Sixteen categories in one colour is a chip that only says it is a chip.
+   These are grouped rather than given sixteen palettes: what a reader needs to
+   tell apart at a glance is a government notice from a news item, not a
+   government notice from a utility bill. Colour is carried by the text and
+   border only — a filled chip would compete with the title. */
+.card-category-gov,
+.card-category-legal {
+  border-color: rgba(59, 130, 246, 0.45);
+  color: rgb(59, 130, 246);
+}
+
+.card-category-edu,
+.card-category-tech {
+  border-color: rgba(139, 92, 246, 0.45);
+  color: rgb(139, 92, 246);
+}
+
+.card-category-news,
+.card-category-media {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: rgb(239, 68, 68);
+}
+
+.card-category-jobs,
+.card-category-fin,
+.card-category-corp,
+.card-category-comm {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: rgb(16, 185, 129);
+}
+
+.card-category-health,
+.card-category-food {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: rgb(245, 158, 11);
+}
+
+.card-category-social,
+.card-category-web {
+  border-color: rgba(148, 163, 184, 0.55);
+  color: rgb(148, 163, 184);
+}
+
+.card-category-trans,
+.card-category-util {
+  border-color: rgba(14, 165, 233, 0.45);
+  color: rgb(14, 165, 233);
+}
+
 .retry-button {
   margin-top: 12px;
   padding: 8px 18px;

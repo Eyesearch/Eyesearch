@@ -101,6 +101,18 @@ function crawledLabel(stamp) {
   return `Crawled ${months} ${months === 1 ? "month" : "months"} ago`;
 }
 
+/**
+ * The category code itself, for a class name. `categoryOf` gives the readable
+ * word; this gives the thing the stylesheet keys on, and it falls back to WEB
+ * for the same reason the word does — a card with no chip looks like a bug.
+ */
+function categoryCodeOf(result) {
+  const fromServer = String(result.category || "").trim().toUpperCase();
+  if (fromServer) return fromServer;
+  const raw = String(KIND_LABEL[result.kind] || result.kind || "").trim().toUpperCase();
+  return raw || "WEB";
+}
+
 function categoryOf(result) {
   // The server sends a short code from the sixteen the classifier assigns. The
   // badge shows the readable label; an unknown code is shown as itself rather
@@ -406,7 +418,10 @@ export function createWebCard(result, options = {}) {
   // Direct child of the header row, not of the breadcrumb: the crumb clips its
   // overflow, so a chip inside it can never reach the card's right edge.
   const category = document.createElement("span");
-  category.className = "card-category-badge";
+  // The code travels with the badge as a class as well as a word. Sixteen
+  // categories in one colour is a chip that only tells you it is a chip; the
+  // class is what lets each group be told apart at a glance.
+  category.className = `card-category-badge card-category-${categoryCodeOf(result).toLowerCase()}`;
   category.textContent = categoryOf(result);
   top.appendChild(category);
 

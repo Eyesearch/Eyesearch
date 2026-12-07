@@ -10,7 +10,9 @@
   height: 56px;
   padding: 6px 8px 6px 16px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
+  /* The field is the one control on the page; its edge should be visible
+     without being looked for. --border-strong sat a shade off the page. */
+  border: 1px solid var(--text-faint);
   border-radius: 999px;
   box-shadow: var(--shadow-sm);
   transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
@@ -153,7 +155,9 @@
 .search-hint {
   margin: 12px 0 0;
   font-size: 12.5px;
-  color: var(--text-faint);
+  /* --text-faint is the colour for text that is decoration. This line is an
+     instruction, and at 12.5px it has to be read, not sensed. */
+  color: var(--text-muted);
 }
 
 @media (max-width: 640px) {

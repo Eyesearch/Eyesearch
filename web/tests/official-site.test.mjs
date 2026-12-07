@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../base.css", import.meta.url), "utf8");
 const strings = readFileSync(
-  new URL("../menu/language-selector/lang-switcher.js", import.meta.url),
+  new URL("../home/menu/language-selector/lang-switcher.js", import.meta.url),
   "utf8",
 );
 

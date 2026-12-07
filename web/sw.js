@@ -11,7 +11,7 @@
 // Bump this whenever a precached file changes. `activate` deletes every cache
 // whose name differs, so the old api-config.js — the one that pointed at the
 // dead Render host — is dropped instead of served forever.
-const CACHE_NAME = "eyesearch-v5";
+const CACHE_NAME = "eyesearch-v6";
 const OFFLINE_URL = "./index.html";
 
 const PRECACHE = [
@@ -29,12 +29,12 @@ const PRECACHE = [
   "./home/quick-links/quick-links.js",
   "./home/feed-cards/weather-card.js",
   "./home/feed-cards/news-card.js",
-  "./menu/theme-selector/theme-toggle.js",
-  "./menu/language-selector/lang-switcher.js",
-  "./profile/account/auth-placeholder.js",
-  "./profile/local-history/history-manager.js",
-  "./profile/local-history/clear-history.js",
-  "./profile/local-history/history-view.js",
+  "./home/menu/theme-selector/theme-toggle.js",
+  "./home/menu/language-selector/lang-switcher.js",
+  "./home/profile/account/auth-placeholder.js",
+  "./home/profile/local-history/history-manager.js",
+  "./home/profile/local-history/clear-history.js",
+  "./home/profile/local-history/history-view.js",
   "./results/nav-tabs/tab-switcher.js",
   "./results/result-cards/web-card.js",
   "./results/result-cards/card-renderer.css",

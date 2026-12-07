@@ -6,7 +6,7 @@
  * coordinates are overridable through `options`.
  */
 
-import { t, onLangChange } from "../../menu/language-selector/lang-switcher.js";
+import { t, onLangChange } from "../menu/language-selector/lang-switcher.js";
 
 const BENGALURU = { latitude: 12.9716, longitude: 77.5946, name: { en: "Bengaluru", kn: "ಬೆಂಗಳೂರು" } };
 

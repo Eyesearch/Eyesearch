@@ -7,7 +7,7 @@
  * explains the limitation in one line.
  */
 
-import { t } from "../../menu/language-selector/lang-switcher.js";
+import { t } from "../menu/language-selector/lang-switcher.js";
 
 const LENS_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a2 2 0 0 0 1.7-1l.5-.8A1.6 1.6 0 0 1 11.3 3h1.4a1.6 1.6 0 0 1 1.4.8l.5.8a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';

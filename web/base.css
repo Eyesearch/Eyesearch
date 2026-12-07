@@ -179,7 +179,9 @@ button {
   padding: 10px 20px;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--border);
+  /* No rule under the bar: it drew a line across the top of the page for no
+     reason a reader could name. */
+  border-bottom: 0;
 }
 
 .app-bar-left {
@@ -292,7 +294,7 @@ button {
 
      The 26px below it used to come from the tagline's margin; the tagline is
      gone, so the heading carries it. */
-  margin: 0 0 26px;
+  margin: 0 0 40px;
   font-size: clamp(38px, 8vw, 64px);
   font-weight: 650;
   letter-spacing: -0.04em;
@@ -537,6 +539,7 @@ button {
 }
 
 .quick-tile {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -544,9 +547,29 @@ button {
   height: 24px;
   flex: 0 0 auto;
   border-radius: 7px;
+  background: var(--tint, var(--bg-subtle));
   color: #fff;
   font-size: 12px;
   font-weight: 600;
+  overflow: hidden;
+}
+
+/* The site's own icon, on top of the letter. Until it loads — or if the site
+   has none — the tinted letter is what shows, so a tile is never empty. */
+.quick-favicon {
+  position: absolute;
+  inset: 3px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.quick-tile.has-icon {
+  background: transparent;
+}
+
+.quick-tile.has-icon .quick-tile-letter {
+  visibility: hidden;
 }
 
 .quick-label {

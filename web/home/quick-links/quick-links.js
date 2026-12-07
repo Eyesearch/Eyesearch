@@ -24,6 +24,23 @@ function labelFor(link, lang) {
 }
 
 /**
+ * The site's own icon, fetched from the site.
+ *
+ * We do not ship a copy: a logo we draw is a logo that goes out of date the day
+ * the owner redesigns it, and it is their mark to control. `/favicon.ico` is the
+ * one address every site has promised to serve since 1999. When it is missing
+ * the letter tile stays, which is why the tile is drawn underneath rather than
+ * replaced.
+ */
+function iconUrl(href) {
+  try {
+    return new URL("/favicon.ico", href).href;
+  } catch (error) {
+    return "";
+  }
+}
+
+/**
  * @param {HTMLElement} container
  * @param {{lang?: string}} options
  */
@@ -52,8 +69,28 @@ export function mountQuickLinks(container, options = {}) {
       anchor.rel = "noopener noreferrer";
       const tile = document.createElement("span");
       tile.className = "quick-tile";
-      tile.textContent = link.tile;
-      tile.style.background = link.tint;
+      tile.style.setProperty("--tint", link.tint);
+
+      const letter = document.createElement("span");
+      letter.className = "quick-tile-letter";
+      letter.textContent = link.tile;
+      letter.setAttribute("aria-hidden", "true");
+
+      const icon = document.createElement("img");
+      icon.className = "quick-favicon";
+      icon.alt = "";
+      icon.loading = "lazy";
+      icon.decoding = "async";
+      icon.referrerPolicy = "no-referrer";
+      icon.src = iconUrl(link.href);
+      icon.addEventListener("load", () => tile.classList.add("has-icon"));
+      icon.addEventListener("error", () => {
+        // No icon at that address: the letter is already there underneath.
+        icon.remove();
+      });
+
+      tile.append(letter, icon);
+
       const text = document.createElement("span");
       text.className = "quick-label";
       text.textContent = labelFor(link, lang);

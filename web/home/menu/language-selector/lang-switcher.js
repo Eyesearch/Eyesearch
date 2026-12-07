@@ -160,5 +160,11 @@ const STRINGS = {
   notificationsProduct: "Product updates",
   notificationsProductBody: "Occasional, no more than monthly",
 
+  gold: "Gold rate",
+  goldLoading: "Fetching today's rate…",
+  goldUnavailable: "The gold rate could not be fetched right now.",
+  goldPer10g: "per 10 grams, 24K",
+  gold22k: "22K:",
+  goldAsOf: "As of",
   retry: "Try again",
 };

@@ -21,6 +21,7 @@ import { mountLensButton } from "./home/media-tools/lens-handler.js";
 import { mountQuickLinks } from "./home/quick-links/quick-links.js";
 import { mountWeatherCard } from "./home/feed-cards/weather-card.js";
 import { mountNewsCard } from "./home/feed-cards/news-card.js";
+import { mountGoldCard } from "./home/feed-cards/gold-card.js";
 import { mountThemeToggle } from "./home/menu/theme-selector/theme-toggle.js";
 import { mountMenuSheet } from "./home/menu/menu-sheet/menu-sheet.js";
 import { t, getLang } from "./home/menu/language-selector/lang-switcher.js";
@@ -581,14 +582,25 @@ const historyView = mountHistoryView(mount("history-full"), {
 
 mountQuickLinks(mount("quick-links"), {});
 
+// Two small cards side by side — weather, gold — and the news under them,
+// full width. On a phone that order is the same, stacked.
 const feed = document.createElement("div");
 feed.className = "feed-grid";
+
+const pair = document.createElement("div");
+pair.className = "feed-pair";
 const weatherMount = document.createElement("div");
+const goldMount = document.createElement("div");
+pair.append(weatherMount, goldMount);
+
 const newsMount = document.createElement("div");
-feed.append(weatherMount, newsMount);
+newsMount.className = "feed-news";
+
+feed.append(pair, newsMount);
 mount("feed-cards").appendChild(feed);
 
 mountWeatherCard(weatherMount, {});
+mountGoldCard(goldMount, { refreshMs: 30 * 60 * 1000 });
 mountNewsCard(newsMount, { onOpen: (query) => runSearch(query) });
 
 // The menu is a sheet of sections, not a row of icons. The theme toggle keeps
@@ -641,7 +653,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     // The query string is the point: a different URL is a different worker, so the
     // browser fetches this one instead of keeping the cached script that pinned
     // the old gateway. Bump it with CACHE_NAME in sw.js.
-    navigator.serviceWorker.register("./sw.js?v=20").catch((error) => {
+    navigator.serviceWorker.register("./sw.js?v=21").catch((error) => {
       console.warn("eyesearch: service worker registration failed", error);
     });
   });

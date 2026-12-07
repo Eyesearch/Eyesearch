@@ -641,7 +641,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     // The query string is the point: a different URL is a different worker, so the
     // browser fetches this one instead of keeping the cached script that pinned
     // the old gateway. Bump it with CACHE_NAME in sw.js.
-    navigator.serviceWorker.register("./sw.js?v=7").catch((error) => {
+    navigator.serviceWorker.register("./sw.js?v=8").catch((error) => {
       console.warn("eyesearch: service worker registration failed", error);
     });
   });

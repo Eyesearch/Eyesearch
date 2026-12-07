@@ -7,9 +7,11 @@
 }
 
 .menu-sheet {
+  /* Anchored to the left, under the ☰ it belongs to. It was right-anchored
+     while the button sat in the right cluster. */
   position: absolute;
   top: calc(100% + 8px);
-  right: 8px;
+  left: 8px;
   z-index: 60;
   width: min(360px, calc(100vw - 24px));
   max-height: min(70vh, 560px);

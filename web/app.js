@@ -6,6 +6,7 @@
  *   home/media-tools       → onTranscript(text) / onImage(file), inside the bar
  *   home/quick-links       → navigation only
  *   home/feed-cards        → weather (Open-Meteo) + headlines (our own gateway)
+ *   home/menu/menu-sheet        → ☰ and the seven sections behind it
  *   home/menu/theme-selector    → one toggle button, system default
  *   home/profile/*              → account placeholder, popover summary, history screen
  *   results/*              → tabs, cards, and the AI Mode chat panel
@@ -21,6 +22,7 @@ import { mountQuickLinks } from "./home/quick-links/quick-links.js";
 import { mountWeatherCard } from "./home/feed-cards/weather-card.js";
 import { mountNewsCard } from "./home/feed-cards/news-card.js";
 import { mountThemeToggle } from "./home/menu/theme-selector/theme-toggle.js";
+import { mountMenuSheet } from "./home/menu/menu-sheet/menu-sheet.js";
 import { t, getLang } from "./home/menu/language-selector/lang-switcher.js";
 import { mountAuthPlaceholder } from "./home/profile/account/auth-placeholder.js";
 import { addHistory } from "./home/profile/local-history/history-manager.js";
@@ -589,7 +591,10 @@ mount("feed-cards").appendChild(feed);
 mountWeatherCard(weatherMount, {});
 mountNewsCard(newsMount, { onOpen: (query) => runSearch(query) });
 
-mountThemeToggle(mount("menu"));
+// The menu is a sheet of sections, not a row of icons. The theme toggle keeps
+// its own place beside the profile button.
+mountMenuSheet(mount("menu"), {});
+mountThemeToggle(mount("theme"));
 
 mountAuthPlaceholder(mount("account"));
 mountClearHistory(mount("history"), {
@@ -636,7 +641,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     // The query string is the point: a different URL is a different worker, so the
     // browser fetches this one instead of keeping the cached script that pinned
     // the old gateway. Bump it with CACHE_NAME in sw.js.
-    navigator.serviceWorker.register("./sw.js?v=6").catch((error) => {
+    navigator.serviceWorker.register("./sw.js?v=7").catch((error) => {
       console.warn("eyesearch: service worker registration failed", error);
     });
   });

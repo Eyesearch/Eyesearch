@@ -1,0 +1,202 @@
+/* The menu panel. Positioned under the ☰ in the app bar, and full-width on a
+   phone, where a 320px popover would hang off the screen. */
+
+.menu-button {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.menu-sheet {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 8px;
+  z-index: 60;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  background: var(--bg-elevated, var(--bg, #fff));
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.28));
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+  padding: 8px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text, #14161a);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--bg-subtle, rgba(127, 127, 127, 0.1));
+}
+
+.menu-body {
+  padding: 4px 6px 10px;
+}
+
+.menu-back {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted, #5c6270);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.menu-back:hover {
+  color: var(--text, #14161a);
+}
+
+.menu-section-title {
+  margin: 4px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text, #14161a);
+}
+
+.menu-section-lede,
+.menu-section-body,
+.menu-section-meta {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted, #5c6270);
+}
+
+.menu-section-meta {
+  font-size: 12px;
+  color: var(--text-faint, #8b91a0);
+}
+
+.menu-section-heading {
+  margin: 16px 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text, #14161a);
+}
+
+.menu-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-facts li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border, rgba(127, 127, 127, 0.2));
+}
+
+.menu-facts strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text, #14161a);
+}
+
+.menu-facts span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted, #5c6270);
+}
+
+.menu-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  font-size: 13.5px;
+}
+
+.menu-stats dt {
+  color: var(--text-muted, #5c6270);
+}
+
+.menu-stats dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text, #14161a);
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border, rgba(127, 127, 127, 0.2));
+}
+
+.menu-row-text strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text, #14161a);
+}
+
+.menu-row-text span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-muted, #5c6270);
+}
+
+.menu-switch {
+  flex: none;
+  margin-left: auto;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, rgba(127, 127, 127, 0.4));
+  background: var(--bg-subtle, rgba(127, 127, 127, 0.14));
+  position: relative;
+  cursor: pointer;
+}
+
+.menu-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: left 0.15s ease;
+}
+
+.menu-switch[aria-checked="true"] {
+  background: var(--accent, #2f6fed);
+  border-color: var(--accent, #2f6fed);
+}
+
+.menu-switch[aria-checked="true"]::after {
+  left: 19px;
+}
+
+@media (max-width: 520px) {
+  .menu-sheet {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+}

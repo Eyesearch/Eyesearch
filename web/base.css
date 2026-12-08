@@ -414,15 +414,25 @@ button {
 .card-sitelinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: 10px;
 }
 
+/* The extras sit under the description as one block, so their spacing is set
+   here rather than on each of them. */
+.card-extras:empty {
+  display: none;
+}
+
 .card-sitelink {
-  padding: 7px 13px;
+  /* Smaller than a button in a form: this is a shortcut under a result, not the
+     page's own call to action. It was sized like the latter and crowded the
+     card. */
+  padding: 4px 10px;
   border: 1px solid var(--border, rgba(127, 127, 127, 0.35));
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;

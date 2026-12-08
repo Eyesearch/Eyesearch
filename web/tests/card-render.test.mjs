@@ -99,6 +99,14 @@ setTimeout(() => {
       unknown: categoryOf({ category: "ZZZ" }),
       fallback: categoryOf({ kind: "web" }),
     },
+    // True when every card's last child is the extras block, i.e. the actions
+    // and the age line come after the description rather than above the title.
+    extrasLast: [...document.querySelectorAll(".card")].every((card) => {
+      const body = card.querySelector(".card-body") || card;
+      const children = [...body.children].filter((el) => el.tagName !== "DIV" || !el.className.includes("card-more"));
+      const last = children[children.length - 1];
+      return !last || last.className.includes("card-extras") || !card.querySelector(".card-sitelinks");
+    }),
     heights: [...document.querySelectorAll(".card")].map((c) => ({
       height: Math.round(c.getBoundingClientRect().height),
       federated: Boolean(c.querySelector(".card-attribution")),
@@ -232,6 +240,15 @@ check("the toggle sits on the right", probe.toggleGapRight <= 20, true);
 
 // One height for the whole list, computed from the tallest card actually
 // rendered rather than a number guessed at in the stylesheet.
+// The order a reader scans: who published it, what it is, what it says, then
+// what they can do and how old it is. The extras were appended to `body` before
+// the header and title, so `append` put the buttons above the title.
+check(
+  "the actions sit below the description, not above the title",
+  probe.extrasLast,
+  true,
+);
+
 check("every card shares one height", new Set(probe.heights.map((c) => c.height)).size, 1);
 
 // The card must ask the site for its own icon; a third-party icon service would

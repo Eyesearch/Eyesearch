@@ -321,6 +321,11 @@ export function createWebCard(result, options = {}) {
   }
 
   const body = document.createElement("div");
+  // Everything that belongs under the description, collected as it is built and
+  // appended once at the end, so a card cannot end up with its action buttons
+  // above its own title. Declared here because the attribution below uses it.
+  const extras = document.createElement("div");
+  extras.className = "card-extras";
   body.className = "card-body";
 
   const top = document.createElement("div");
@@ -454,7 +459,7 @@ export function createWebCard(result, options = {}) {
     } else {
       attribution.append(label);
     }
-    body.appendChild(attribution);
+    extras.appendChild(attribution);
   }
 
   // The actions the page itself offers — Apply Online, Track Status, Login.
@@ -483,7 +488,7 @@ export function createWebCard(result, options = {}) {
       button.textContent = link.label.trim();
       row.appendChild(button);
     });
-    body.appendChild(row);
+    extras.appendChild(row);
   }
 
   // When we last crawled the page. An index cannot promise a page is current,
@@ -494,7 +499,7 @@ export function createWebCard(result, options = {}) {
     const age = document.createElement("div");
     age.className = "card-crawled";
     age.textContent = crawled;
-    body.appendChild(age);
+    extras.appendChild(age);
   }
 
   // Structured facts a card can state outright — a phone number, a PIN code, a
@@ -514,7 +519,7 @@ export function createWebCard(result, options = {}) {
         item.textContent = String(fact);
         box.appendChild(item);
       });
-      body.appendChild(box);
+      extras.appendChild(box);
     }
   }
 
@@ -557,7 +562,10 @@ export function createWebCard(result, options = {}) {
   snippetWrap.className = "card-snippet-wrap";
   snippetWrap.append(snippet, more);
 
-  body.append(top, heading, snippetWrap);
+  // Order: who published it, what it is, what it says, then what you can do
+  // about it and how old it is. The extras were being appended to `body` before
+  // this line, which put the action buttons above the title.
+  body.append(top, heading, snippetWrap, extras);
 
   // Measure after layout: the card is not in the document yet at this point.
   //

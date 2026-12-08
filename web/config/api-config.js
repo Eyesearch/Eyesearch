@@ -30,7 +30,11 @@
 //:
 //: This is the single place the gateway is named. Everything else — the search,
 //: the suggestions, the retrieve endpoint — is built from it.
-const DEFAULT_BASE = "https://eyesearch.duckdns.org";
+//: The tunnel hostname. The VM is IPv6-only and the duckdns name resolves to
+//: an AAAA record, so a browser on an IPv4-only network gets
+//: ERR_ADDRESS_UNREACHABLE. Cloudflare's edge answers on both protocols and
+//: dials the VM over IPv6, so this name works from anywhere.
+const DEFAULT_BASE = "https://arena-port-modifications-provision.trycloudflare.com";
 const LOCAL_DEV_BASE = "http://127.0.0.1:8000";
 
 /**
@@ -47,7 +51,10 @@ const LOCAL_DEV_BASE = "http://127.0.0.1:8000";
  * not localhost: opening the app directly from the VM, or on a machine on the
  * same network.
  */
-const PLAIN_HTTP_BASE = "http://35.255.20.40:8000";
+//: Same tunnel over plain HTTP is not a thing Cloudflare offers, and the VM has
+//: no IPv4 address for the old literal to point at. The constant stays for the
+//: http://-served case and points at the loopback the tunnel dials.
+const PLAIN_HTTP_BASE = "http://localhost:8000";
 
 /**
  * Resolution order: an explicit runtime override, then the configured default.

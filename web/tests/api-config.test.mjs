@@ -54,7 +54,7 @@ const pages = probe("https://eyesearch.github.io");
 check(
   "the https site uses the tunnel gateway",
   pages.base,
-  "https://eyesearch.duckdns.org",
+  "https://arena-port-modifications-provision.trycloudflare.com",
 );
 check("search path is /v1/search with q and limit", pages.search.includes("/v1/search?q=karnataka&limit=10"), true);
 check("suggest path is /v1/suggest with q", pages.suggest.includes("/v1/suggest?q=kar"), true);
@@ -62,7 +62,7 @@ check("the https site never calls the plain-http IP", pages.search.startsWith("h
 
 // A page served over http may use the IP, because nothing is blocked there.
 const vm = probe("http://35.255.20.40");
-check("an http page uses the VM address", vm.base, "http://35.255.20.40:8000");
+check("an http page uses the VM address", vm.base, "http://localhost:8000");
 
 // Local development stays on localhost.
 const local = probe("http://127.0.0.1:8000");

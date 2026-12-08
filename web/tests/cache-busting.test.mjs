@@ -49,9 +49,16 @@ check("activate claims clients", /self\.clients\.claim\(\)/.test(sw));
 
 // The gateway itself must never be the dead host.
 check("api-config has no Render host", !config.includes("onrender"));
+// The gateway must be a host that answers on IPv4 as well as IPv6: the VM's own
+// AAAA record is unreachable from an IPv4-only network, which is what the reader
+// saw as "the search providers are not responding".
 check(
   "api-config defaults to the tunnel gateway",
-  /DEFAULT_BASE = "https:\/\/eyesearch\.duckdns\.org"/.test(config),
+  /DEFAULT_BASE = "https:\/\/[a-z0-9-]+\.trycloudflare\.com"/.test(config),
+);
+check(
+  "api-config does not point at the IPv6-only name",
+  !/DEFAULT_BASE = "https:\/\/eyesearch\.duckdns\.org"/.test(config),
 );
 
 // /v1 must never be answered from cache: search results are live.
